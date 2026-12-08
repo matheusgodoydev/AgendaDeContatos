@@ -33,5 +33,35 @@ namespace AgendaDeContatos
             });
             return services;
         }
+
+        public static async Task PrepararBancoAsync(this WebApplication app)
+        {
+            using var scope = app.Services.CreateScope();
+
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await db.Database.MigrateAsync();
+
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser<Guid>>>();
+
+            var usuariosDeTeste = new[]
+            {
+                (Email: "primeiro@gmail.com", Senha: "Primeiro@123"),
+                (Email: "segundo@gmail.com", Senha: "Segundo@123")
+            };
+
+            foreach (var (email, senha) in usuariosDeTeste)
+            {
+                if (await userManager.FindByEmailAsync(email) is not null)
+                    continue;
+
+                var usuario = new IdentityUser<Guid> { Id = Guid.NewGuid(), UserName = email, Email = email };
+                var resultado = await userManager.CreateAsync(usuario, senha);
+
+                if (!resultado.Succeeded)
+                    throw new InvalidOperationException(
+                        $"Falha ao criar usuário de teste {email}: " +
+                        string.Join("; ", resultado.Errors.Select(e => e.Description)));
+            }
+        }
     }
 }
