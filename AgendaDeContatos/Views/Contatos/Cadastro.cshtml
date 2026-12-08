@@ -1,0 +1,58 @@
+﻿@model AgendaDeContatos.Models.ContatoViewModel
+@{
+    var novo = Model.ContatoId == Guid.Empty;
+    ViewData["Title"] = novo ? "Novo contato" : "Editar contato";
+}
+
+<div class="ag-estreito">
+    <nav class="ag-trilha" aria-label="Caminho">
+        <a asp-action="Index">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            Meus contatos
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>@ViewData["Title"]</span>
+    </nav>
+
+    <form asp-action="Salvar" method="post" class="ag-cartao-form">
+        <input type="hidden" asp-for="ContatoId" />
+
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p class="ag-subtitulo">O nome é obrigatório. Informe também um telefone ou um e-mail.</p>
+        </div>
+
+        <div class="ag-campo">
+            <label asp-for="Nome">Nome <span class="ag-obrigatorio">*</span></label>
+            <input asp-for="Nome" class="ag-input" autofocus />
+            <span asp-validation-for="Nome"></span>
+        </div>
+
+        <div class="ag-grade-2">
+            <div class="ag-campo">
+                <label asp-for="Telefone">Telefone</label>
+                <input asp-for="Telefone" type="tel" class="ag-input" placeholder="(65) 99999-0000" />
+                <span asp-validation-for="Telefone"></span>
+            </div>
+            <div class="ag-campo">
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" type="email" class="ag-input" placeholder="nome@email.com" />
+                <span asp-validation-for="Email"></span>
+            </div>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="ag-aviso ag-aviso-erro" role="alert"></div>
+
+        <div class="ag-rodape-form">
+            <a asp-action="Index" class="ag-botao ag-botao-secundario">Cancelar</a>
+            <button type="submit" class="ag-botao ag-botao-primario">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                Salvar contato
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
