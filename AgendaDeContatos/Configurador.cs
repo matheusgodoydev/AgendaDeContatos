@@ -1,4 +1,6 @@
-﻿using AgendaDeContatos.Database.Base;
+﻿using AgendaDeContatos.Core;
+using AgendaDeContatos.Core.Interfaces;
+using AgendaDeContatos.Database.Base;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,6 +8,12 @@ namespace AgendaDeContatos
 {
     public static class Configurador
     {
+        public static IServiceCollection RegistrarInterfaces(this IServiceCollection services)
+        {
+            services.AddScoped<IContatoBusiness, ContatoBusiness>();
+            return services;
+        }
+
         public static IServiceCollection ConfigurarBanco(this IServiceCollection services, IWebHostEnvironment env)
         {
             var pasta = Path.Combine(env.ContentRootPath, "Database", "Base");
@@ -27,7 +35,7 @@ namespace AgendaDeContatos
 
             services.ConfigureApplicationCookie(o =>
             {
-                o.LoginPath = "/Conta/Login";
+                o.LoginPath = "/Login";
                 o.Cookie.HttpOnly = true;
                 o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             });
