@@ -1,0 +1,71 @@
+﻿@model AgendaDeContatos.Models.CadastroViewModel
+@{
+    ViewData["Title"] = "Criar conta";
+    ViewData["TelaCheia"] = true;
+}
+
+<div class="ag-login">
+    <section class="ag-login-painel">
+        <span class="ag-marca">
+            <span class="ag-logo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </span>
+            Agenda
+        </span>
+
+        <div>
+            <h1>Crie sua agenda.</h1>
+            <p>Em poucos segundos você começa a cadastrar seus contatos. Só você terá acesso a eles.</p>
+        </div>
+
+        <div class="ag-selos">
+            <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                Senha protegida com hash
+            </span>
+            <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                Contatos visíveis só para você
+            </span>
+        </div>
+    </section>
+
+    <section class="ag-login-lado">
+        <form asp-action="Cadastro" method="post" class="ag-login-cartao">
+            <div>
+                <h2>Criar conta</h2>
+                <p class="ag-subtitulo">A senha precisa de 6 ou mais caracteres, com letra maiúscula, minúscula, número e símbolo.</p>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="ag-aviso ag-aviso-erro" role="alert"></div>
+
+            <div class="ag-campo">
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" class="ag-input" autocomplete="email" autofocus />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="ag-campo">
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" class="ag-input" autocomplete="new-password" />
+                <span asp-validation-for="Senha"></span>
+            </div>
+
+            <div class="ag-campo">
+                <label asp-for="ConfirmarSenha">Confirmar senha</label>
+                <input asp-for="ConfirmarSenha" class="ag-input" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmarSenha"></span>
+            </div>
+
+            <button type="submit" class="ag-botao ag-botao-primario ag-largura-total">Criar conta</button>
+
+            <p class="ag-subtitulo" style="text-align: center">
+                Já tem conta? <a asp-action="Index">Entrar</a>
+            </p>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
