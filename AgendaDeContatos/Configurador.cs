@@ -31,7 +31,8 @@ namespace AgendaDeContatos
                 o.Lockout.MaxFailedAccessAttempts = 5;
                 o.User.RequireUniqueEmail = true;
             })
-                .AddEntityFrameworkStores<AppDbContext>();
+                .AddEntityFrameworkStores<AppDbContext>()
+                .AddErrorDescriber<IdentityErrosEmPortugues>();
 
             services.ConfigureApplicationCookie(o =>
             {
