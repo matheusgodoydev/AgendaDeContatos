@@ -470,15 +470,19 @@ h1, h2 {
 
 .ag-login-painel {
     flex: 1 1 420px;
-    background: var(--ag-painel);
+    background: linear-gradient(rgba(15, 61, 58, 0.75), rgba(15, 61, 58, 0.85)), url('/img/capa-principal.png') center / cover;
     color: #F0FDFA;
     padding: 56px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 48px;
 }
+
+    .ag-login-painel > div:first-of-type {
+        margin-top: 10vh;
+    }
 
     .ag-login-painel .ag-marca {
         color: #F0FDFA;
@@ -509,6 +513,7 @@ h1, h2 {
     }
 
 .ag-selos {
+    margin-top: auto;
     display: flex;
     gap: 24px;
     flex-wrap: wrap;
